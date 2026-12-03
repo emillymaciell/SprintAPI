@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR" data-type="place">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fff9ef">
+  <meta name="description" content="Confira o cardápio da Ifome, monte seu pedido e acompanhe tudo por aqui.">
+  <meta name="page-type" content="place">
+  <meta name="site-kind" content="other">
+  <meta name="page-kind" content="place">
+  <title>Ifome | Cardápio</title>
+  <link rel="stylesheet" href="/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/css/estilo.css?v=ifome3">
+  <script type="module" src="/js/app.js?v=ifome"></script>
+</head>
+<body>
+  <a class="skip-link" href="#principal">Pular para o conteúdo</a>
+  <header class="topo">
+    <div class="margens topo-interno">
+      <a href="/" class="marca" translate="no">
+        Ifome<span aria-hidden="true">.</span>
+      </a>
+      <nav aria-label="Principal" class="topo-links">
+        <a href="#cardapio">Cardápio</a>
+        <a href="#historico">Meus pedidos</a>
+      </nav>
+      <div class="topo-acoes">
+        <button id="conta" type="button" class="btn btn-contorno">Entrar</button>
+        <a class="btn btn-sacola" href="#sacola">
+          <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h16l1 13H3L4 8Zm4 1V6a4 4 0 0 1 8 0v3"/></svg>
+          <span>Sacola</span><span id="sacola-contagem" class="sacola-contagem">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+  <main id="principal" class="margens" tabindex="-1">
+    <div id="mensagem" role="status" aria-live="polite" aria-atomic="true" class="notificacao" hidden></div>
+    <section class="hero" aria-labelledby="titulo">
+      <div class="hero-texto" data-enter>
+        <p class="sobretitulo"><span aria-hidden="true">✳</span> Lanchonete Ifome</p>
+        <h1 id="titulo">Lanches<br><em>da casa.</em></h1>
+        <p class="hero-resumo">Hambúrgueres, sanduíches e bebidas. Monte seu pedido pelo cardápio.</p>
+        <a class="btn botao-principal" href="#cardapio">Ver cardápio <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-foto"><img src="/img/hero-ifome.jpg" width="1400" height="2100" data-source="stand-in" data-subject="hambúrguer" fetchpriority="high" alt="Hambúrguer com queijo derretido em pão tostado"></div>
+    </section>
+    <div class="loja">
+      <section id="cardapio" aria-labelledby="cardapio-titulo">
+        <div class="cabecalho-cardapio">
+          <div><p class="sobretitulo">Escolha seu pedido</p><h2 id="cardapio-titulo">Cardápio</h2></div>
+          <div role="group" aria-label="Filtrar por categoria" class="filtros">
+            <button type="button" data-filtro="" aria-pressed="true">Todos</button>
+            <button type="button" data-filtro="Lanche" aria-pressed="false">Lanches</button>
+            <button type="button" data-filtro="Bebida" aria-pressed="false">Bebidas</button>
+          </div>
+        </div>
+        <p id="menu-estado" class="visually-hidden" role="status" aria-live="polite"></p>
+        <div id="vitrine" class="vitrine"><p class="texto-secundario">Carregando cardápio…</p></div>
+      </section>
+      <aside id="sacola" class="painel carrinho" aria-labelledby="sacola-titulo">
+        <p class="sobretitulo">Seu pedido</p>
+        <h2 id="sacola-titulo" tabindex="-1">Sua sacola</h2>
+        <div id="carrinho-itens"></div>
+        <p id="sacola-estado" class="visually-hidden" role="status" aria-live="polite"></p>
+        <div class="total-linha"><span>Total estimado</span><strong id="subtotal">R$ 0,00</strong></div>
+        <p id="requisito-login" class="ajuda-sacola">Entre na sua conta para finalizar.</p>
+        <button id="login-sacola" type="button" class="btn btn-contorno w-100">Entrar para pedir</button>
+        <button id="finalizar" type="button" class="btn botao-principal w-100" aria-describedby="requisito-login" disabled>Finalizar pedido</button>
+        <button id="sair-edicao" type="button" class="btn btn-link w-100" hidden>Sair da edição</button>
+      </aside>
+    </div>
+    <section id="historico" class="painel historico" aria-labelledby="historico-titulo">
+      <p class="sobretitulo">Acompanhe seu pedido</p><h2 id="historico-titulo">Meus pedidos</h2>
+      <p id="historico-vazio" class="texto-secundario mb-0">Entre para consultar seus pedidos.</p>
+      <table id="tabela-pedidos" class="tabela-pedidos" role="table" hidden>
+        <caption class="visually-hidden">Histórico de pedidos</caption>
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Pedido</th><th scope="col" role="columnheader">Itens</th><th scope="col" role="columnheader">Situação</th><th scope="col" role="columnheader">Total</th><th scope="col" role="columnheader">Ações</th></tr></thead><tbody role="rowgroup"></tbody>
+      </table>
+    </section>
+    <section id="gestao" class="painel gestao" aria-labelledby="gestao-titulo" hidden>
+      <p class="sobretitulo">Administração</p><h2 id="gestao-titulo">Gerenciar cardápio</h2>
+      <form id="produto-form" class="row g-2 mb-3" autocomplete="off">
+        <div class="col-md-5"><label class="form-label" for="nome">Nome</label><input class="form-control" id="nome" name="nome" minlength="3" maxlength="100" required></div>
+        <div class="col-md-3"><label class="form-label" for="categoria">Categoria</label><select class="form-select" id="categoria" name="categoria"><option>Lanche</option><option>Bebida</option></select></div>
+        <div class="col-md-2"><label class="form-label" for="preco">Preço (R$)</label><input class="form-control" id="preco" name="preco" type="number" inputmode="decimal" min="0.01" max="99999.99" step="0.01" required></div>
+        <div class="col-md-2 d-flex align-items-end"><button type="submit" class="btn botao-principal w-100" id="salvar-produto">Cadastrar</button></div>
+        <div class="col-12"><button type="button" id="limpar-produto" class="btn btn-link p-0" hidden>Cancelar edição</button></div>
+      </form>
+      <div class="table-responsive" role="region" tabindex="0" aria-label="Tabela de produtos">
+        <table class="table align-middle mb-0"><caption class="visually-hidden">Produtos do cardápio</caption><thead><tr><th scope="col">Produto</th><th scope="col">Categoria</th><th scope="col">Preço</th><th scope="col">Ações</th></tr></thead><tbody id="produtos-admin"></tbody></table>
+      </div>
+    </section>
+  </main>
+  <dialog id="dialogo" class="painel" aria-labelledby="auth-titulo" aria-describedby="auth-pista">
+    <form id="auth-form">
+      <div class="d-flex justify-content-between align-items-start gap-2"><h2 id="auth-titulo">Entrar</h2><button type="button" id="fechar" class="fechar" aria-label="Fechar"><span aria-hidden="true">×</span></button></div>
+      <p id="auth-pista" class="texto-secundario">Acesse sua conta para finalizar e acompanhar pedidos.</p>
+      <div id="auth-erro" class="alert alert-danger" role="alert" tabindex="-1" hidden></div>
+      <label for="email" class="form-label">E-mail</label><input id="email" name="email" class="form-control mb-3" required type="email" autocomplete="email" spellcheck="false">
+      <label for="senha" class="form-label">Senha</label>
+      <div class="campo-senha mb-2"><input id="senha" name="senha" class="form-control" required type="password" minlength="8" autocomplete="current-password" aria-describedby="senha-ajuda"><button id="mostrar-senha" type="button" class="btn btn-contorno" aria-controls="senha">Mostrar</button></div>
+      <p id="senha-ajuda" class="small texto-secundario mb-3">Use pelo menos 8 caracteres.</p>
+      <button id="auth-confirma" type="submit" class="btn botao-principal w-100">Entrar</button>
+      <button id="alternar-auth" type="button" class="btn btn-link w-100 mt-2">Criar conta</button>
+    </form>
+  </dialog>
+  <footer class="rodape margens">
+    <a href="/" class="marca" translate="no">Ifome<span aria-hidden="true">.</span></a>
+    <div class="rodape-links"><a href="#cardapio">Cardápio</a><a href="#historico">Meus pedidos</a></div>
+  </footer>
+</body>
+</html>
